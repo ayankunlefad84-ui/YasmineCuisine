@@ -1,0 +1,279 @@
+<!DOCTYPE html> 
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasmine Cuisine - Menu du jour</title>
+<style>
+    :root {
+        --primary-color: #8B0000;
+        --accent-color: #D4A373;
+        --bg-color: #FDFBF7;
+        --text-dark: #333333;
+        --card-bg: #FFFFFF;
+    }
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif:
+    }
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    .menu-container {
+        width: 100%;
+        max-width: 600px;
+        background-color: var(--card-bg);
+        border: 4px solid var(--primary-color);
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+    /*En-tête */
+    header {
+        background-color: var(--primary-color);
+        color: white;
+        text-align: center;
+        padding: 25px 15px;
+        position:relative
+    }
+    header h1 {
+        font-size: 2.5rem;
+        font-family: 'Georgia', serif;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+    .menu-title-banner { 
+        background-color: white;
+        color: var(--primary-color);
+        display: inline-block;
+        padding: 8px 30px;
+        border-radius: 30px;
+        font-size: 1.4rem;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+    /* Liste des plats */
+    .menu-items {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .menu-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #FFF8F0;
+        border: 2px solid #E6D5C3;
+        border-radius: 10px;
+        padding: 15px;
+        gap: 15px;
+        transition: transform 0.2s ease;
+    }
+    .menu-card:hover {
+        transform: translateY(-3px);
+    }
+.item-info {
+    flex: 1;
+}
+.item-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+.item-desc {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+/*Bouton de commande individuel */
+.btn-order-item { 
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    display:inline-flex;
+    align-items:center;
+    gap: 5px;
+    transition: background-color 0.2s;
+text-decoration: none;
+}
+.btn-order-item:hover {
+    background-color: #1b5e20;
+}
+.item-price {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 110px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 6px rgba(139, 0, 0, 0.2);
+}
+.item-price span {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: normal;
+    opacity: 0.9;
+}
+/*Informations pratiques pied de page */
+.info-section {
+    background-color: #F4EBE1;
+    padding: 15px 20px;
+    border-top: 2px dashed #D4A373;
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    font-size: 0.85rem;
+    text-align: center;
+}
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.info-item  strong { 
+    color: var(--primary-color);
+}
+/* Contact & Boutons d'action */
+.contact-footer {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+.contact-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+.btn-contact {
+    background-color: white;
+    color: var(--primary-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    gap: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    align-items: center;
+    display:flex;
+}
+.footer-note {
+    font-size: 0.9rem;
+    font-style: italic;
+    text-align: center;
+    opacity: 0.9;
+}
+/* Reponsive design */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    .menu-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .item-price {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        align-items: center;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="menu-container">
+        <!--En-tête du menu-->
+            <header>
+            <div class="subtitle">Le goût du fait maison, préparé avec soin !</div>
+        </h1>Yasmine Cuisine</h1>
+            <div class="menu-title-banner">Menu du jour</div>
+        </header>
+            <!-- Liste des plats-->
+                <div class="item-items">
+                    <!-- Plats 1 -->
+                    <div class="menu-card">
+                    <div classe= "item-info">
+                        <div class="item-title">AKUME + SAUCE ADÉMÈ</div>
+                        <div class="item-desc">+ Akpala (poisson frit) / Viande de boeuf</div>
+                        <a href="https://wa.me/22891994860?text=Bonjour,%20je%20souaite%20commander%20+%20Sauce%20Adémè" class="btn-order-item" target="_blank"> Commander ce plat</a>
+                    </div class="item-price">2 000 <span>FRANCS</span>
+                </div>
+                <!-- Plats 2 -->
+                <div class="menu-card">
+                <div class="item-info">
+                    <div class="item-title">RIZ JOLLOF</div> 
+                    <div class="item-desc">+ Akpala ou Viande de boeuf</div>
+                    <a href="https://wa.me/22891994860?text=Bonjour,%20je%20souaite%20commander%20RIZ%20JOLLOF" class="btn-order-item" target="_blank"> Commander ce plat</a>
+                </div>
+                <div class="item-price">2 500 <span>FRANCS</span>
+            </div>
+        </div>
+                <!-- Plats 3 -->
+                    <div class="menu-card">
+                    <div class="item-info">
+                        <div class="item-title">SPAGHETTI ROUGE ou BLANC</div>
+                        <div class="item-desc">(Complet)</div>
+                    <a href="https://wa.me/22891994860?text=Bonjour,%20je%20souaite%20commander%20SPAGHETTI%20ROUGE%20ou%20BLANC" class="btn-order-item" target="_blank"> Commander ce plat</a>
+                </div class="item-price">2 000 <span>FRANCS</span>
+            </div>
+        </div>
+                <!-- Plats 4 -->
+                    <div class="menu-card">
+                    <div class="item-info">
+                        <div class="item-title">ATCHIÉKÈ+POISSON</div>
+                        <div class="item-desc">(Complet)</div>
+                    <a href="https://wa.me/22891994860?text=Bonjour,%20je%20sou
+aite%20commander%20ATCHIÉKÈ%20+%20POISSON" class="btn-order-item" target="_blank"> Commander ce plat</a>
+                </div class="item-price">2 500 <span>FRANCS</span>
+            </div>
+        </div>
+        <!-- Information utiltes -->
+        <div class="info-section">
+            <div class="info-item"><strong>À emporter</strong>
+            <span>Commande disponibles</span>
+            </div>
+            <div class="info-item"><strong>Localisation</strong>
+            <span>Zongo, derrière le marché</span>
+            </div>
+        </div>
+            <!-- Ccontacts-->
+            <div class="contact-footer">
+                <div class="contact-row">
+                    <a href="https://wa.me/22891994860" class="btn-contact" target="_blank">WhatsApp</a>
+                    <a href="tel:+22891994860" class="btn-contact">Appel : 99 93 19 36</a>
+                </a> 
+            </div>
+            <div class="footer-note">Merci et à bientôt !</div>
+        </div>
+    </div>
+
+</body>
+</html>
